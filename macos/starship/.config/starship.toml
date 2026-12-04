@@ -1,0 +1,62 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+add_newline = true
+palette = "everforest"
+
+format = """
+$directory\
+$git_branch\
+$git_status\
+$php\
+$nodejs\
+$cmd_duration\
+$line_break\
+$character"""
+
+[palettes.everforest]
+fg = "#d3c6aa"
+red = "#e67e80"
+orange = "#e69875"
+yellow = "#dbbc7f"
+green = "#a7c080"
+aqua = "#83c092"
+blue = "#7fbbb3"
+purple = "#d699b6"
+grey = "#859289"
+
+[directory]
+style = "blue"
+truncation_length = 3
+truncate_to_repo = true
+format = "[$path]($style)[$read_only]($read_only_style) "
+read_only = " "
+read_only_style = "red"
+
+[git_branch]
+symbol = " "
+style = "green"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "orange"
+format = "([$all_status$ahead_behind]($style) )"
+
+[php]
+symbol = " "
+style = "purple"
+format = "[$symbol($version )]($style)"
+
+[nodejs]
+symbol = " "
+style = "aqua"
+format = "[$symbol($version )]($style)"
+
+[cmd_duration]
+min_time = 2000
+style = "grey"
+format = "[ $duration]($style) "
+
+[character]
+success_symbol = "[❯](green)"
+error_symbol = "[❯](red)"
+vicmd_symbol = "[❮](yellow)"

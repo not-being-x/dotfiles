@@ -1,0 +1,136 @@
+#!/usr/bin/env bash
+
+CONFIG_DIR="$HOME/.config/sketchybar"
+PLUGINS="$CONFIG_DIR/plugins"
+source "$CONFIG_DIR/colors.sh"
+source "$CONFIG_DIR/icons.sh"
+
+FONT="JetBrainsMono Nerd Font"
+APP_FONT="sketchybar-app-font"
+AEROSPACE=/opt/homebrew/bin/aerospace
+
+# Source unique de vérité pour les workspaces affichés.
+SPACES="1 2 3 4 5 6 7"
+
+# ── Barre flottante ──────────────────────────────────────────────────
+# blur_radius=0 : SketchyBar applique son flou sur un rectangle qui ignore
+# le corner_radius, ce qui laissait un halo flou dépassant des angles
+# arrondis — très visible sur le bureau nu. Le fond opaque à 94 % suffit.
+sketchybar --bar height=34 \
+                 position=top \
+                 sticky=on \
+                 y_offset=8 \
+                 margin=10 \
+                 corner_radius=12 \
+                 border_width=1 \
+                 border_color=$BAR_BORDER \
+                 blur_radius=0 \
+                 color=$BAR \
+                 padding_left=8 \
+                 padding_right=8 \
+                 shadow=on
+
+# Icônes en Regular : le gras est réservé au workspace actif et au nom de
+# l'application au premier plan, les deux seules choses qui doivent
+# attirer l'œil. Grille d'espacement de 4 px.
+sketchybar --default icon.font="$FONT:Regular:14.0" \
+                     label.font="$FONT:Medium:12.0" \
+                     icon.color=$DIM \
+                     label.color=$FG \
+                     padding_left=4 padding_right=4 \
+                     icon.padding_left=6 icon.padding_right=4 \
+                     label.padding_left=0 label.padding_right=6
+
+# ── Menu pomme ───────────────────────────────────────────────────────
+# Le popup natif de SketchyBar est remplacé par un overlay plein écran
+# (src/PowerMenu.swift) : un popup ne sait afficher qu'une liste linéaire
+# ancrée sous son item, sans grille ni empilement icône/label.
+sketchybar --add item apple left \
+  --set apple icon="$ICON_APPLE" icon.font="$FONT:Bold:15.0" icon.color=$ACCENT \
+              icon.padding_left=6 icon.padding_right=6 \
+              label.drawing=off \
+              padding_right=10 \
+              click_script="$PLUGINS/powermenu.sh"
+
+# ── Bureaux : chiffre + icônes des applications ouvertes ─────────────
+# Chaque item porte deux polices : l'icône est le numéro du workspace
+# (JetBrainsMono), le label les glyphes d'applications (app-font).
+# Le style est piloté entièrement par plugins/aerospace.sh, appelé une
+# seule fois pour tous les workspaces par l'item sentinelle plus bas.
+sketchybar --add event aerospace_workspace_change
+
+for sid in $SPACES; do
+  sketchybar --add item space.$sid left \
+    --set space.$sid \
+      icon="$sid" icon.font="$FONT:Regular:13.0" icon.color=$DIM_SOFT \
+      icon.padding_left=6 icon.padding_right=5 \
+      label.font="$APP_FONT:Regular:15.0" \
+      label.padding_left=0 label.padding_right=6 \
+      label.drawing=off \
+      background.color=$ACCENT background.height=2 \
+      background.corner_radius=1 background.y_offset=-12 \
+      background.drawing=off \
+      padding_left=1 padding_right=1 \
+      click_script="$AEROSPACE workspace $sid"
+done
+
+# Sentinelle invisible : un seul script met à jour les 7 workspaces en
+# une passe. « updates=on » est indispensable, sinon un item non dessiné
+# ne déclencherait jamais son script.
+sketchybar --add item spaces_watcher left \
+  --subscribe spaces_watcher aerospace_workspace_change front_app_switched \
+  --set spaces_watcher drawing=off updates=on \
+        update_freq=10 \
+        script="$PLUGINS/aerospace.sh $SPACES"
+
+# ── Séparateur : filet dessiné plutôt qu'un « | » textuel ────────────
+sketchybar --add item sep.apps left \
+  --set sep.apps icon.drawing=off label.drawing=off \
+        width=1 \
+        background.drawing=on background.height=14 \
+        background.color=$DIM_SOFT background.corner_radius=0 \
+        padding_left=10 padding_right=10
+
+# ── Application au premier plan ──────────────────────────────────────
+sketchybar --add item front_app left \
+  --subscribe front_app front_app_switched \
+  --set front_app icon.font="$APP_FONT:Regular:16.0" icon.color=$FG \
+        icon.padding_left=0 icon.padding_right=7 \
+        label.color=$ACCENT label.font="$FONT:Bold:12.0" \
+        script="$PLUGINS/front_app.sh"
+
+# ── Centre : date et heure ───────────────────────────────────────────
+sketchybar --add item clock center \
+  --set clock icon="$ICON_CALENDAR" icon.color=$DIM \
+        label.color=$FG update_freq=15 \
+        script="$PLUGINS/clock.sh"
+
+# ── Droite (ordre inverse d'affichage) ───────────────────────────────
+sketchybar --add item battery right \
+  --subscribe battery power_source_change system_woke \
+  --set battery update_freq=120 script="$PLUGINS/battery.sh"
+
+sketchybar --add item volume right \
+  --subscribe volume volume_change \
+  --set volume script="$PLUGINS/volume.sh"
+
+sketchybar --add item network right \
+  --set network icon="$ICON_NET" \
+        update_freq=3 script="$PLUGINS/network.sh"
+
+sketchybar --add item disk right \
+  --set disk icon="$ICON_DISK" \
+        update_freq=600 script="$PLUGINS/disk.sh"
+
+sketchybar --add item ram right \
+  --set ram icon="$ICON_RAM" \
+        update_freq=10 script="$PLUGINS/ram.sh"
+
+sketchybar --add item cpu right \
+  --set cpu icon="$ICON_CPU" \
+        update_freq=5 script="$PLUGINS/cpu.sh"
+
+# ── Démarrage ────────────────────────────────────────────────────────
+sketchybar --update
+sketchybar --trigger aerospace_workspace_change \
+  FOCUSED_WORKSPACE=$($AEROSPACE list-workspaces --focused 2>/dev/null)

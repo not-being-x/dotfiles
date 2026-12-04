@@ -1,0 +1,206 @@
+# ~/.aerospace.toml
+
+config-version = 2
+start-at-login = true
+
+# Garde les dispositions propres
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+
+# Prévenir SketchyBar à chaque changement de bureau
+exec-on-workspace-change = ['/bin/bash', '-c',
+  'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE'
+]
+
+# Espacements
+#
+# outer.top = y_offset (8) + hauteur de la SketchyBar (34) + respiration (12)
+#
+# L'écran intégré est un MacBook Air M2 13" : macOS retire déjà 32 px en
+# haut de sa zone utilisable pour l'encoche, avant même qu'AeroSpace
+# n'applique ses gaps. Utiliser 54 partout empilait donc 32 + 54 = 86 px
+# de vide sur cet écran uniquement. 22 + 32 = 54 : même rendu partout.
+[gaps]
+inner.horizontal = 10
+inner.vertical = 10
+outer.left = 12
+outer.right = 12
+outer.top = [{ monitor.'built-in' = 22 }, 54]
+outer.bottom = 12
+
+# Épinglage bureaux → écrans
+# Numéro d'écran = position gauche→droite (1=gauche, 2=centre, 3=droite)
+[workspace-to-monitor-force-assignment]
+1 = 1  # écran gauche  — dev
+2 = 1  # écran gauche  — communication
+3 = 2  # écran central — web
+4 = 2  # écran central — outils
+5 = 3  # petit écran droite (Mac) — tâches
+6 = 3  # petit écran droite (Mac) — libre
+7 = 3  # petit écran droite (Mac) — notes
+
+# Routage automatique des applications
+#
+# Ne s'applique qu'aux fenêtres nouvellement détectées : les fenêtres déjà
+# ouvertes ne bougent pas lors d'un reload-config.
+
+[[on-window-detected]]  # overlay du menu d'alimentation : ne jamais le tuiler
+if.app-name-regex-substring = '(?i)^powermenu$'
+run = 'layout floating'
+
+[[on-window-detected]]  # 1 — dev
+if.app-name-regex-substring = '(?i)ghostty|cursor|visual studio code|iterm|terminal'
+run = 'move-node-to-workspace 1'
+
+[[on-window-detected]]  # 2 — communication
+if.app-name-regex-substring = '(?i)outlook|teams|slack|discord|^mail$'
+run = 'move-node-to-workspace 2'
+
+[[on-window-detected]]  # 3 — web
+if.app-name-regex-substring = '(?i)chrome|safari|firefox|arc|brave'
+run = 'move-node-to-workspace 3'
+
+[[on-window-detected]]  # 4 — outils
+if.app-name-regex-substring = '(?i)1password|claude'
+run = 'move-node-to-workspace 4'
+
+[[on-window-detected]]  # 5 — tâches
+if.app-name-regex-substring = '(?i)to do|things|reminders|calendar|calendrier'
+run = 'move-node-to-workspace 5'
+
+[[on-window-detected]]  # 7 — notes
+if.app-name-regex-substring = '(?i)^notes$|obsidian|notion'
+run = 'move-node-to-workspace 7'
+
+# ═══════════════════════════════════════════════════════════════════
+#  RACCOURCIS
+#
+#  Le modificateur porte l'intention, la direction est toujours
+#  hjkl ou les flèches :
+#
+#    alt              focuser
+#    alt+shift        déplacer la fenêtre
+#    alt+ctrl         redimensionner
+#    alt+cmd          changer d'écran
+#    alt+ctrl+shift   regrouper (structurer le layout)
+#
+#  Aide-mémoire complet : ~/.config/aerospace/RACCOURCIS.md
+# ═══════════════════════════════════════════════════════════════════
+
+[mode.main.binding]
+
+# ── Focus ──────────────────────────────────────────────────────────
+# --boundaries all-monitors-outer-frame : le focus ne s'arrête pas au
+# bord d'un écran, il continue sur le suivant. Les trois écrans
+# deviennent une seule surface parcourue avec quatre touches.
+#
+# Pas de variante flèches ici : alt+←/→ est la navigation par mot de macOS
+# dans tous les champs de texte. Les flèches restent disponibles sur les
+# combinaisons à deux modificateurs et plus, qui n'entrent en conflit avec rien.
+alt-h     = 'focus --boundaries all-monitors-outer-frame --boundaries-action wrap-around-all-monitors left'
+alt-j     = 'focus --boundaries all-monitors-outer-frame --boundaries-action wrap-around-all-monitors down'
+alt-k     = 'focus --boundaries all-monitors-outer-frame --boundaries-action wrap-around-all-monitors up'
+alt-l     = 'focus --boundaries all-monitors-outer-frame --boundaries-action wrap-around-all-monitors right'
+
+# Cycle entre fenêtres : seule navigation qui garde du sens en accordion,
+# où les fenêtres se superposent au lieu d'être côte à côte.
+# dfs-next/dfs-prev n'acceptent que --boundaries workspace : le cycle
+# reste donc dans le bureau courant, contrairement au focus directionnel.
+alt-tab       = 'focus --boundaries workspace --boundaries-action wrap-around-the-workspace dfs-next'
+alt-shift-tab = 'focus --boundaries workspace --boundaries-action wrap-around-the-workspace dfs-prev'
+
+# Bascule entre les deux derniers bureaux (occupait alt-tab auparavant)
+alt-b = 'workspace-back-and-forth'
+
+# ── Déplacer la fenêtre ────────────────────────────────────────────
+alt-shift-h     = 'move left'
+alt-shift-j     = 'move down'
+alt-shift-k     = 'move up'
+alt-shift-l     = 'move right'
+alt-shift-left  = 'move left'
+alt-shift-down  = 'move down'
+alt-shift-up    = 'move up'
+alt-shift-right = 'move right'
+
+# ── Redimensionner ─────────────────────────────────────────────────
+# La touche indique le bord qu'on pousse : « l » pousse le bord droit
+# vers la droite, « j » pousse le bord bas vers le bas.
+alt-ctrl-h     = 'resize width -50'
+alt-ctrl-l     = 'resize width +50'
+alt-ctrl-k     = 'resize height -50'
+alt-ctrl-j     = 'resize height +50'
+alt-ctrl-left  = 'resize width -50'
+alt-ctrl-right = 'resize width +50'
+alt-ctrl-up    = 'resize height -50'
+alt-ctrl-down  = 'resize height +50'
+
+# ── Écrans ─────────────────────────────────────────────────────────
+# Les trois écrans sont alignés horizontalement : seules les directions
+# gauche/droite ont un sens.
+alt-cmd-h     = 'focus-monitor --wrap-around left'
+alt-cmd-l     = 'focus-monitor --wrap-around right'
+alt-cmd-left  = 'focus-monitor --wrap-around left'
+alt-cmd-right = 'focus-monitor --wrap-around right'
+
+alt-cmd-shift-h     = 'move-node-to-monitor --wrap-around --focus-follows-window left'
+alt-cmd-shift-l     = 'move-node-to-monitor --wrap-around --focus-follows-window right'
+alt-cmd-shift-left  = 'move-node-to-monitor --wrap-around --focus-follows-window left'
+alt-cmd-shift-right = 'move-node-to-monitor --wrap-around --focus-follows-window right'
+
+# Envoyer à l'écran suivant (conservé, raccourci déjà connu)
+alt-o = 'move-node-to-monitor --wrap-around --focus-follows-window next'
+
+# ── Structurer le layout ───────────────────────────────────────────
+# join-with place la fenêtre focus et sa voisine sous un parent commun.
+# C'est ce qui permet les layouts imbriqués : trois fenêtres en ligne,
+# puis alt+ctrl+shift+h sur la dernière donne
+#   ┌───────┬───────┐
+#   │       │   B   │
+#   │   A   ├───────┤
+#   │       │   C   │
+#   └───────┴───────┘
+# Le conteneur créé prend automatiquement l'orientation opposée à son
+# parent (enable-normalization-opposite-orientation-for-nested-containers).
+alt-ctrl-shift-h     = 'join-with left'
+alt-ctrl-shift-j     = 'join-with down'
+alt-ctrl-shift-k     = 'join-with up'
+alt-ctrl-shift-l     = 'join-with right'
+alt-ctrl-shift-left  = 'join-with left'
+alt-ctrl-shift-down  = 'join-with down'
+alt-ctrl-shift-up    = 'join-with up'
+alt-ctrl-shift-right = 'join-with right'
+
+# ── Layout et fenêtre ──────────────────────────────────────────────
+# Plein écran collé aux bords : recouvre la SketchyBar tant qu'il est
+# actif. alt-f à nouveau pour en sortir.
+alt-f = 'fullscreen --no-outer-gaps'
+
+alt-slash       = 'layout tiles horizontal vertical'   # ligne ↔ colonne
+alt-comma       = 'layout accordion horizontal vertical'
+alt-shift-f     = 'layout floating tiling'             # flottant ↔ tuilé
+alt-shift-slash = 'flatten-workspace-tree'             # remise à plat
+alt-shift-equal = 'balance-sizes'                      # égaliser
+alt-shift-q     = 'close'
+
+# ── Bureaux ────────────────────────────────────────────────────────
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-7 = 'workspace 7'
+
+alt-shift-1 = 'move-node-to-workspace 1'
+alt-shift-2 = 'move-node-to-workspace 2'
+alt-shift-3 = 'move-node-to-workspace 3'
+alt-shift-4 = 'move-node-to-workspace 4'
+alt-shift-5 = 'move-node-to-workspace 5'
+alt-shift-6 = 'move-node-to-workspace 6'
+alt-shift-7 = 'move-node-to-workspace 7'
+
+# ── Configuration ──────────────────────────────────────────────────
+alt-shift-c = 'reload-config'

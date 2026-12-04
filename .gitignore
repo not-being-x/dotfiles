@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Binaires compilés (SketchyBar : bin/build.sh régénère bin/powermenu)
+macos/sketchybar/.config/sketchybar/bin/powermenu
+
+# Fichiers locaux, jamais versionnés
+*.local
+.gitconfig.local
+.env
