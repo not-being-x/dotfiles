@@ -46,7 +46,7 @@ Ghostty shaders come from [0xhckr/ghostty-shaders](https://github.com/0xhckr/gho
 
 ## 🌸 Windows + WSL — Rosé Pine (Main)
 
-<!-- ![Windows setup](screenshot-windows.png) -->
+![Windows setup](screenshot-windows.png)
 
 | | Tool | Role |
 |---|---|---|
