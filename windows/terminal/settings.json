@@ -1,0 +1,168 @@
+{
+  "$help": "https://aka.ms/terminal-documentation",
+  "$schema": "https://aka.ms/terminal-profiles-schema",
+  "actions": [
+    {
+      "command": {
+        "action": "splitPane",
+        "split": "auto",
+        "splitMode": "duplicate"
+      },
+      "id": "User.splitPane.A6751878"
+    },
+    {
+      "command": "find",
+      "id": "User.find"
+    },
+    {
+      "command": "paste",
+      "id": "User.paste"
+    },
+    {
+      "command": {
+        "action": "copy",
+        "singleLine": false
+      },
+      "id": "User.copy.644BA8F2"
+    }
+  ],
+  "copyFormatting": "none",
+  "copyOnSelect": false,
+  "defaultProfile": "{51855cb2-8cce-5362-8f54-464b92b32386}",
+  "keybindings": [
+    {
+      "id": "User.splitPane.A6751878",
+      "keys": "alt+shift+d"
+    },
+    {
+      "id": "User.find",
+      "keys": "ctrl+shift+f"
+    },
+    {
+      "id": "User.paste",
+      "keys": "ctrl+v"
+    },
+    {
+      "id": "User.copy.644BA8F2",
+      "keys": "ctrl+c"
+    }
+  ],
+  "newTabMenu": [
+    {
+      "type": "remainingProfiles"
+    }
+  ],
+  "profiles": {
+    "defaults": {
+      "colorScheme": "Rosé Pine",
+      "font": {
+        "face": "JetBrainsMono Nerd Font Mono",
+        "size": 11
+      },
+      "padding": "12",
+      "cursorShape": "bar",
+      "opacity": 92,
+      "useAcrylic": true
+    },
+    "list": [
+      {
+        "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+        "hidden": false,
+        "name": "Windows PowerShell"
+      },
+      {
+        "commandline": "%SystemRoot%\\System32\\cmd.exe",
+        "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+        "hidden": false,
+        "name": "Invite de commandes"
+      },
+      {
+        "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
+        "hidden": false,
+        "name": "Azure Cloud Shell",
+        "source": "Windows.Terminal.Azure"
+      },
+      {
+        "guid": "{2c4de342-38b7-51cf-b940-2309a097f518}",
+        "hidden": true,
+        "name": "Ubuntu",
+        "source": "Windows.Terminal.Wsl"
+      },
+      {
+        "guid": "{51855cb2-8cce-5362-8f54-464b92b32386}",
+        "hidden": false,
+        "name": "Ubuntu",
+        "source": "CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc",
+        "startingDirectory": "\\\\wsl$\\Ubuntu\\home\\rcohin"
+      },
+      {
+        "guid": "{caae04fd-5c7f-5537-a019-02fc3bd18ab6}",
+        "hidden": false,
+        "name": "Developer Command Prompt for VS 2022",
+        "source": "Windows.Terminal.VisualStudio"
+      },
+      {
+        "guid": "{b332dfe8-816f-5ba5-ac91-e3bfa7e1d728}",
+        "hidden": false,
+        "name": "Developer PowerShell for VS 2022",
+        "source": "Windows.Terminal.VisualStudio"
+      },
+      {
+        "guid": "{436462e9-2c45-544d-a396-f4d2fe4452b2}",
+        "hidden": false,
+        "name": "Developer Command Prompt for VS 18",
+        "source": "Windows.Terminal.VisualStudio"
+      },
+      {
+        "guid": "{e988549b-a8e2-513a-ae69-c417d4c82b21}",
+        "hidden": false,
+        "name": "Developer PowerShell for VS 18",
+        "source": "Windows.Terminal.VisualStudio"
+      }
+    ]
+  },
+  "schemes": [
+    {
+      "name": "Rosé Pine",
+      "background": "#191724",
+      "foreground": "#e0def4",
+      "cursorColor": "#ebbcba",
+      "selectionBackground": "#403d52",
+      "black": "#26233a",
+      "red": "#eb6f92",
+      "green": "#31748f",
+      "yellow": "#f6c177",
+      "blue": "#9ccfd8",
+      "purple": "#c4a7e7",
+      "cyan": "#ebbcba",
+      "white": "#e0def4",
+      "brightBlack": "#6e6a86",
+      "brightRed": "#eb6f92",
+      "brightGreen": "#31748f",
+      "brightYellow": "#f6c177",
+      "brightBlue": "#9ccfd8",
+      "brightPurple": "#c4a7e7",
+      "brightCyan": "#ebbcba",
+      "brightWhite": "#e0def4"
+    }
+  ],
+  "theme": "Rosé Pine",
+  "themes": [
+    {
+      "name": "Rosé Pine",
+      "tab": {
+        "background": "#191724FF",
+        "unfocusedBackground": "#191724FF",
+        "showCloseButton": "hover"
+      },
+      "tabRow": {
+        "background": "#1f1d2eFF",
+        "unfocusedBackground": "#191724FF"
+      },
+      "window": {
+        "applicationTheme": "dark"
+      }
+    }
+  ]
+}

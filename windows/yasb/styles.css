@@ -1,0 +1,367 @@
+/* ===================== */
+/* === ROSÉ PINE MAIN === */
+/* ===================== */
+:root {
+    --base: #191724;
+    --surface: #1f1d2e;
+    --overlay: #26233a;
+    --muted: #6e6a86;
+    --subtle: #908caa;
+    --text: #e0def4;
+    --love: #eb6f92;
+    --gold: #f6c177;
+    --rose: #ebbcba;
+    --pine: #31748f;
+    --foam: #9ccfd8;
+    --iris: #c4a7e7;
+    --hl-low: #21202e;
+    --hl-med: #403d52;
+    --hl-high: #524f67;
+
+    /* Fonds semi-transparents (avec le blur de la barre) */
+    --bar-bg: rgba(25, 23, 36, 0.75);    /* base */
+    --pill-bg: rgba(38, 35, 58, 0.7);    /* overlay */
+    --popup-bg: rgba(31, 29, 46, 0.6);   /* surface */
+}
+
+/* ================= */
+/* === BASE STYLES === */
+/* ================= */
+* {
+    font-size: 12px;
+    color: var(--subtle);
+    font-weight: 700;
+    font-family: "JetBrainsMono NFP";
+    margin: 0;
+    padding: 0;
+}
+
+/* ================= */
+/* === BAR LAYOUT === */
+/* ================= */
+.yasb-bar {
+    padding: 0;
+    margin: 0;
+    background-color: var(--bar-bg);
+}
+
+.widget {
+    padding: 0 8px;
+    margin: 0 2px;
+}
+
+.widget .label {
+    padding: 0px 2px;
+}
+
+.widget .label.alt {
+    padding: 0px 2px;
+}
+
+.icon {
+    font-size: 16px;
+    margin: 0 4px 0 0;
+}
+
+/* ================= */
+/* === HOME WIDGET === */
+/* ================= */
+.home-widget {
+    padding: 0 4px 0 12px;
+}
+
+.home-widget .icon {
+    font-size: 18px;
+    color: var(--rose);
+}
+
+.home-menu {
+    background-color: var(--popup-bg);
+    padding: 0;
+    margin-left: 2px;
+}
+
+.home-menu .menu-item {
+    padding: 8px 48px 8px 12px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.home-menu .menu-item:hover {
+    background-color: var(--iris);
+    color: var(--base);
+    margin: 4px 6px;
+    border-radius: 4px;
+}
+
+.home-menu .separator {
+    max-height: 1px;
+    background-color: var(--hl-med);
+    margin: 0 8px;
+}
+
+/* ====================== */
+/* === GLAZEWM WORKSPACES === */
+/* ====================== */
+.glazewm-workspaces {
+    background-color: var(--pill-bg);
+    margin: 4px 0;
+    border-radius: 12px;
+    border: 0;
+}
+
+.glazewm-workspaces .ws-btn {
+    font-size: 14px;
+    border: none;
+    color: var(--hl-high);
+    padding: 0 6px;
+}
+
+.glazewm-workspaces .ws-btn.populated {
+    color: var(--subtle);
+}
+
+.glazewm-workspaces .ws-btn:hover {
+    color: var(--text);
+}
+
+.glazewm-workspaces .ws-btn.active_populated,
+.glazewm-workspaces .ws-btn.active_empty {
+    color: var(--rose);
+    font-weight: 900;
+}
+
+/* ===================== */
+/* === ACTIVE WINDOW === */
+/* ===================== */
+.active-window-widget .label {
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* ================= */
+/* === CLOCK WIDGET === */
+/* ================= */
+.clock-widget {
+    background-color: var(--pill-bg);
+    margin: 4px 0;
+    border-radius: 12px;
+    border: 0;
+}
+
+.clock-widget .icon {
+    font-size: 14px;
+    color: var(--rose);
+}
+
+.clock-widget .label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* Calendrier */
+.calendar {
+    background-color: var(--popup-bg);
+}
+
+.calendar .calendar-table,
+.calendar .calendar-table::item {
+    background-color: transparent;
+    color: var(--subtle);
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+}
+
+.calendar .calendar-table::item:selected {
+    color: var(--base);
+    background-color: var(--rose);
+    border-radius: 5px;
+}
+
+.calendar .day-label {
+    margin-top: 20px;
+}
+
+.calendar .day-label,
+.calendar .month-label,
+.calendar .date-label {
+    font-size: 16px;
+    color: var(--iris);
+    font-weight: 700;
+    min-width: 180px;
+    max-width: 180px;
+}
+
+.calendar .month-label {
+    font-weight: normal;
+}
+
+.calendar .date-label {
+    font-size: 88px;
+    font-weight: 900;
+    color: var(--text);
+    margin-top: -20px;
+}
+
+/* ==================== */
+/* === MEMORY WIDGET === */
+/* ==================== */
+.memory-widget .icon {
+    color: var(--iris);
+}
+
+/* ================= */
+/* === DISK WIDGET === */
+/* ================= */
+.disk-widget .icon {
+    color: var(--foam);
+}
+
+.disk-group {
+    background-color: var(--popup-bg);
+}
+
+.disk-group-row {
+    min-width: 220px;
+    max-width: 220px;
+    max-height: 40px;
+    margin: 0;
+    padding: 0;
+    border-radius: 6px;
+    border: 1px solid transparent;
+}
+
+.disk-group-row:hover {
+    background-color: rgba(224, 222, 244, 0.05);
+    border: 1px solid var(--hl-med);
+}
+
+.disk-group-label-bar {
+    max-height: 8px;
+    border: 0;
+    background-color: rgba(156, 207, 216, 0.25);
+    border-radius: 4px;
+}
+
+.disk-group-label-bar::chunk {
+    background-color: var(--foam);
+    border-radius: 4px;
+}
+
+.disk-group-label {
+    font-size: 13px;
+    color: var(--text);
+}
+
+.disk-group-label-size {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* ================= */
+/* === WIFI WIDGET === */
+/* ================= */
+.wifi-widget .icon {
+    color: var(--gold);
+}
+
+/* ==================== */
+/* === VOLUME WIDGET === */
+/* ==================== */
+.volume-widget .icon {
+    color: var(--pine);
+    margin: 1px 2px 0 0;
+}
+
+.audio-menu {
+    background-color: var(--popup-bg);
+}
+
+.audio-container .device {
+    background-color: transparent;
+    border: none;
+    padding: 6px 8px 6px 4px;
+    margin: 2px 0;
+    font-size: 12px;
+    border-radius: 4px;
+}
+
+.audio-container .device.selected {
+    background-color: var(--hl-med);
+}
+
+.audio-container .device:hover {
+    background-color: var(--overlay);
+}
+
+/* ===================== */
+/* === BATTERY WIDGET === */
+/* ===================== */
+.battery-widget .icon {
+    color: var(--rose);
+}
+
+/* ==================== */
+/* === POWER MENU === */
+/* ==================== */
+.power-menu-widget .label {
+    color: var(--love);
+    font-size: 13px;
+}
+
+.power-menu-popup {
+    background-color: transparent;
+}
+
+.power-menu-popup .button {
+    padding: 0;
+    width: 180px;
+    height: 230px;
+    border-radius: 8px;
+    background-color: var(--base);
+    border: 8px solid transparent;
+    margin: 0px;
+}
+
+.power-menu-popup .button.hover {
+    background-color: var(--overlay);
+    border: 8px solid var(--overlay);
+}
+
+.power-menu-popup .button .label {
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--iris);
+}
+
+.power-menu-popup .button .icon {
+    font-size: 64px;
+    padding-top: 32px;
+    color: var(--iris);
+}
+
+.power-menu-popup .button.cancel {
+    height: 32px;
+    border-radius: 4px;
+}
+
+.power-menu-popup .button.cancel .icon {
+    padding: 0;
+    margin: 0;
+}
+
+.power-menu-popup .button.cancel .label {
+    color: var(--love);
+    margin: 0;
+}
+
+.uptime {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-weight: 600;
+}
